@@ -1,0 +1,176 @@
+/* --- تصميم الكارد الأساسي (أسود) --- */
+  .stat-card {
+    position: relative;
+    height: 180px;
+    background: linear-gradient(145deg, #101010, #000000);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border: 1px solid #222;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+  }
+
+  /* تأثير التوهج الأصفر عند التحويم (Hover) */
+  .stat-card:hover {
+    transform: translateY(-8px);
+    border-color: #ffb700;
+    box-shadow: 0 10px 40px -10px rgba(255, 183, 0, 0.3);
+  }
+
+  /* خلفية صفراء خافتة جداً تظهر عند الهوفر */
+  .stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at top right, rgba(255, 183, 0, 0.1), transparent 60%);
+    opacity: 0;
+    transition: 0.4s;
+  }
+  .stat-card:hover::before {
+    opacity: 1;
+  }
+
+  /* --- المحتوى العلوي --- */
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 2;
+  }
+
+  .icon-wrapper {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffb700;
+    transition: 0.3s;
+  }
+  
+  .stat-card:hover .icon-wrapper {
+    background: #ffb700;
+    color: #000;
+    transform: rotate(5deg);
+  }
+
+  .icon-wrapper svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #333;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #000;
+  }
+  
+  .stat-card.active .status-dot {
+    background-color: #ffb700;
+    box-shadow: 0 0 10px #ffb700;
+    animation: blink 2s infinite;
+  }
+
+  /* --- النصوص والأرقام --- */
+  .card-info {
+    z-index: 2;
+    margin-bottom: 20px; /* مساحة للرسم البياني */
+  }
+
+  .card-label {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .card-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    margin: 5px 0 0 0;
+    letter-spacing: -1px;
+  }
+
+  .card-unit {
+    font-size: 14px;
+    color: #ffb700;
+    font-weight: 600;
+    margin-right: 5px;
+  }
+
+  /* --- الرسوم البيانية (SVG Charts) --- */
+  .chart-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .chart-line {
+    fill: none;
+    stroke: #ffb700;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dashoffset: 0;
+    animation: glowPulse 3s infinite alternate;
+  }
+  
+  /* تدرج لوني تحت الخط */
+  .chart-fill {
+    fill: url(#yellowGradient);
+    opacity: 0.2;
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+
+  /* --- تخصيص الأنيميشن لكل كارد --- */
+  
+  /* 2. Offline: خط مسطح */
+  .card-offline .chart-line {
+    stroke: #555; /* رمادي */
+  }
+  .card-offline:hover .chart-line {
+    stroke: #ff4444; /* أحمر عند الهوفر */
+  }
+
+  .card-status-ok .icon-wrapper {
+    color: hsl(var(--chart-2));
+  }
+  
+  .card-status-ok:hover {
+    border-color: hsl(var(--chart-2));
+    box-shadow: 0 10px 40px -10px hsla(var(--chart-2) / 0.3);
+  }
+  
+  .card-status-ok:hover .icon-wrapper {
+    background: hsl(var(--chart-2));
+  }
+
+  .card-status-ok .chart-line {
+    stroke: hsl(var(--chart-2));
+  }
+  
+
+  /* --- Keyframes --- */
+  @keyframes blink { 0%, 100% {opacity: 1;} 50% {opacity: 0.4;} }
+  @keyframes glowPulse {
+    from { filter: drop-shadow(0 0 2px #ffb700); }
+    to { filter: drop-shadow(0 0 8px #ffb700); }
+  }

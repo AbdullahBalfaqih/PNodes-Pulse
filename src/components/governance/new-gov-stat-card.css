@@ -1,0 +1,186 @@
+/* --- تصميم الكارد الأساسي (أسود) --- */
+  .gov-stat-card {
+    position: relative;
+    height: 180px;
+    background: linear-gradient(145deg, #101010, #000000);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border: 1px solid #222;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  /* تأثير التوهج عند التحويم (Hover) */
+  .gov-stat-card:hover {
+    transform: translateY(-8px);
+  }
+  .gov-stat-card.card-total:hover,
+  .gov-stat-card.card-active:hover {
+    border-color: #ffb700;
+    box-shadow: 0 10px 40px -10px rgba(255, 183, 0, 0.3);
+  }
+  .gov-stat-card.card-passed:hover {
+    border-color: hsl(var(--chart-2));
+    box-shadow: 0 10px 40px -10px hsla(var(--chart-2) / 0.3);
+  }
+  .gov-stat-card.card-rejected:hover {
+    border-color: hsl(var(--destructive));
+    box-shadow: 0 10px 40px -10px hsla(var(--destructive) / 0.3);
+  }
+
+  /* خلفية خافتة تظهر عند الهوفر */
+  .gov-stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0;
+    transition: 0.4s;
+  }
+  .gov-stat-card.card-total:hover::before,
+  .gov-stat-card.card-active:hover::before {
+    background: radial-gradient(circle at top right, rgba(255, 183, 0, 0.1), transparent 60%);
+  }
+  .gov-stat-card.card-passed:hover::before {
+     background: radial-gradient(circle at top right, hsla(var(--chart-2) / 0.1), transparent 60%);
+  }
+   .gov-stat-card.card-rejected:hover::before {
+     background: radial-gradient(circle at top right, hsla(var(--destructive) / 0.1), transparent 60%);
+  }
+
+  .gov-stat-card:hover::before {
+    opacity: 1;
+  }
+
+  /* --- المحتوى العلوي --- */
+  .gov-stat-card .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 2;
+  }
+
+  .gov-stat-card .icon-wrapper {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+  }
+  
+  .gov-stat-card:hover .icon-wrapper {
+    color: #000;
+    transform: rotate(5deg);
+  }
+  .gov-stat-card.card-total:hover .icon-wrapper,
+  .gov-stat-card.card-active:hover .icon-wrapper {
+     background: #ffb700;
+  }
+  .gov-stat-card.card-passed:hover .icon-wrapper {
+    background: hsl(var(--chart-2));
+  }
+  .gov-stat-card.card-rejected:hover .icon-wrapper {
+    background: hsl(var(--destructive));
+  }
+
+
+  .gov-stat-card .icon-wrapper svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+  }
+  .gov-stat-card.card-total .icon-wrapper,
+  .gov-stat-card.card-active .icon-wrapper {
+     color: #ffb700;
+  }
+   .gov-stat-card.card-passed .icon-wrapper {
+     color: hsl(var(--chart-2));
+  }
+  .gov-stat-card.card-rejected .icon-wrapper {
+    color: hsl(var(--destructive));
+  }
+
+  /* --- النصوص والأرقام --- */
+  .gov-stat-card .card-info {
+    z-index: 2;
+    margin-bottom: 20px; /* مساحة للرسم البياني */
+  }
+
+  .gov-stat-card .card-label {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .gov-stat-card .card-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    margin: 5px 0 0 0;
+    letter-spacing: -1px;
+  }
+
+  /* --- الرسوم البيانية (SVG Charts) --- */
+  .gov-stat-card .chart-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .gov-stat-card .chart-line {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: glowPulse 3s infinite alternate;
+  }
+  
+  .gov-stat-card.card-total .chart-line,
+  .gov-stat-card.card-active .chart-line {
+    stroke: #ffb700;
+  }
+  .gov-stat-card.card-passed .chart-line {
+    stroke: hsl(var(--chart-2));
+  }
+  .gov-stat-card.card-rejected .chart-line {
+    stroke: hsl(var(--destructive));
+  }
+  
+  .gov-stat-card .chart-fill {
+    opacity: 0.2;
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  .gov-stat-card.card-total .chart-fill,
+  .gov-stat-card.card-active .chart-fill {
+      fill: url(#yellowGradient);
+  }
+  .gov-stat-card.card-passed .chart-fill {
+      fill: url(#greenGradient);
+  }
+  .gov-stat-card.card-rejected .chart-fill {
+      fill: url(#redGradient);
+  }
+
+
+  /* --- Keyframes --- */
+  @keyframes blink { 0%, 100% {opacity: 1;} 50% {opacity: 0.4;} }
+  @keyframes glowPulse {
+    from { filter: drop-shadow(0 0 2px currentColor); }
+    to { filter: drop-shadow(0 0 8px currentColor); }
+  }
