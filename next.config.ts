@@ -40,11 +40,8 @@ const nextConfig: NextConfig = {
   transpilePackages: ['react-apexcharts', 'apexcharts'],
   env: {
     NEXT_PUBLIC_APP_URL: process.env.NODE_ENV === 'production' 
-      ? 'https://your-production-app-url.com' // Replace with your actual production URL
+      ? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://pnodpulse.vercel.app/')
       : 'http://localhost:3000',
-    // We can use this to easily toggle between real and mock data.
-    // Set to 'false' in development if you want to use mock data for speed.
-    NEXT_PUBLIC_USE_REAL_DATA: 'true',
   }
 };
 
